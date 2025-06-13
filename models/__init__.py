@@ -13,3 +13,4 @@ from .faq import FAQ
 from .preferencia_usuario import PreferenciaUsuario
 from .registro_actividad import RegistroActividad
 from .sugerencias import Sugerencia
+from .disponibilidad import Disponibilidad
