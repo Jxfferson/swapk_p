@@ -1,6 +1,6 @@
 from .usuarios import Usuario
 from .habilidad import Habilidad
-from . habilidad_usuario import HabilidadUsuario
+from .habilidad_usuario import HabilidadUsuario
 from .intercambio import Intercambio
 from .sesion_agendada import SesionAgendada
 from .reseña import Reseña
@@ -14,3 +14,6 @@ from .preferencia_usuario import PreferenciaUsuario
 from .registro_actividad import RegistroActividad
 from .sugerencias import Sugerencia
 from .disponibilidad import Disponibilidad
+from .cursos import Cursos
+from .sesiones_cursos import Sesioncursos
+from .inscripciones import Inscripciones
