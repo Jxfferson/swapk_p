@@ -1,19 +1,19 @@
 from db import Base
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Text, Boolean, Enum as SqlEnum
-from enum import Enum
-class EstadoReportes(str, Enum):
-    Pendiente = "Pendiente"
-    En_Revision = "En_Revisiono"
-    Resulto = "Resulto"
+from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Text, Boolean, Enum
+import enum
+
+class EstadoReporte(str, enum.Enum):
+    Enviado = "Enviado"
+    Revisado = "Revisado"
     Rechazado = "Rechazado"
-    Escalado = "Escalado"
+    Resuelto = "Resuelto"
     Cerrado = "Cerrado"
+
 class Reporte(Base):
-        __tablename__ = 'reportes'
-        id = Column(Integer, primary_key=True)
-        reportado_id = Column(Integer, ForeignKey('usuarios.id'))
-        reportador_id = Column(Integer, ForeignKey('usuarios.id'))
-        motivo = Column(String(255))
-        detalle = Column(Text)
-        fecha = Column(DateTime)
-        estado = Column(SqlEnum(EstadoReportes), default=EstadoReportes.Pendiente)
+    __tablename__ = "reportes"
+    id = Column(Integer, primary_key=True)
+    id_usuario = Column(Integer, ForeignKey("usuarios.id"))
+    tipo = Column(String(255))
+    estado = Column(Enum(EstadoReporte))
+    fecha_reporte = Column(DateTime)
+    motivo = Column(Text)
